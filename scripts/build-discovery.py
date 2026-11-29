@@ -43,6 +43,11 @@ class ReadablePage(HTMLParser):
         return re.sub(r"[ \t]+\n", "\n", "".join(self.parts)).strip() + "\n"
 
 
+def sitemap_locations(sitemap):
+    """Every `<loc>` of a sitemap file, in order."""
+    return [location.text for location in ElementTree.parse(sitemap).findall(".//{*}loc")]
+
+
 def generate(root):
     public = root / "public"
     for source in [public / "text/index.html", *public.glob("*/text/index.html")]:
@@ -88,8 +93,7 @@ def generate(root):
     why_page = re.compile(r"https://vauchi\.app/(?:(?:de|es|fr|it)/)?why/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)?")
     support_or_links_page = re.compile(r"https://vauchi\.app/(?:(?:de|es|fr|it)/)?(?:support|links)/")
     publisher_page = "https://vauchi.app/authors/vauchi/"
-    for location in ElementTree.parse(public / "sitemap-pages.xml").findall(".//{*}loc"):
-        url = location.text
+    for url in sitemap_locations(public / "sitemap-pages.xml"):
         known = url in homes or url == publisher_page
         if not known and not why_page.fullmatch(url or "") and not support_or_links_page.fullmatch(url or ""):
             raise ValueError(f"unexpected sitemap URL: {url}")
