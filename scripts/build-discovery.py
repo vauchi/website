@@ -6,13 +6,16 @@
 
 import re
 import hashlib
+import html
 import json
 import os
 import sys
 import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
-from xml.etree import ElementTree
+
+
+SITEMAP_LOCATION = re.compile(r"<loc>\s*([^<]*?)\s*</loc>")
 
 
 class ReadablePage(HTMLParser):
@@ -44,8 +47,15 @@ class ReadablePage(HTMLParser):
 
 
 def sitemap_locations(sitemap):
-    """Every `<loc>` of a sitemap file, in order."""
-    return [location.text for location in ElementTree.parse(sitemap).findall(".//{*}loc")]
+    """Every `<loc>` of a sitemap file, in order.
+
+    Read without an XML parser, so no entity is ever expanded; a file that
+    declares a DOCTYPE or an entity is refused (vauchi/private#1438).
+    """
+    text = Path(sitemap).read_text(encoding="utf-8")
+    if "<!DOCTYPE" in text or "<!ENTITY" in text:
+        raise ValueError(f"{sitemap} declares a DOCTYPE or an entity")
+    return [html.unescape(location) for location in SITEMAP_LOCATION.findall(text)]
 
 
 def generate(root):
