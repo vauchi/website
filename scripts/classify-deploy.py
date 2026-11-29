@@ -17,9 +17,11 @@ import json
 import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
+PRODUCTION_HOST = "vauchi.app"
 AUTO_DEPLOY_PATHS = (
     re.compile(r"^blog/content/"),
     re.compile(r"^blog/static/images/"),
@@ -52,8 +54,29 @@ def classify(repo: Path, deployed: str, head: str) -> str:
     return ""
 
 
+def is_production_address(url: str) -> bool:
+    """Whether `url` is plain HTTPS on production's own host.
+
+    The address arrives as an argument; `urlopen` would also follow `file:`
+    and plain `http:` to wherever it points (vauchi/private#1438).
+    """
+    try:
+        address = urllib.parse.urlsplit(url)
+        return (
+            address.scheme == "https"
+            and address.hostname == PRODUCTION_HOST
+            and address.port is None
+            and address.username is None
+            and address.password is None
+        )
+    except ValueError:
+        return False
+
+
 def deployed_sha(build_info_url: str) -> str:
     """The commit production runs, or "" when its build-info cannot be read."""
+    if not is_production_address(build_info_url):
+        return ""
     try:
         with urllib.request.urlopen(build_info_url, timeout=10) as response:
             return str(json.load(response).get("sha", ""))
