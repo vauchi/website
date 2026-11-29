@@ -109,5 +109,41 @@ class ClassifyDeployTests(unittest.TestCase):
         self.assertEqual(dotenv.read_text(), "DEPLOY_AUTO=\n")
 
 
+class TheBuildInfoAddress(unittest.TestCase):
+    """Only production's own address is ever fetched (vauchi/private#1438)."""
+
+    def setUp(self):
+        self.requested = []
+        self.real_urlopen = classifier.urllib.request.urlopen
+
+        def record(url, *args, **kwargs):
+            self.requested.append(url)
+            raise OSError("no network in this test")
+
+        classifier.urllib.request.urlopen = record
+
+    def tearDown(self):
+        classifier.urllib.request.urlopen = self.real_urlopen
+
+    def test_production_over_https_is_fetched(self):
+        classifier.deployed_sha("https://vauchi.app/build-info.json")
+
+        self.assertEqual(self.requested, ["https://vauchi.app/build-info.json"])
+
+    def test_any_other_address_is_refused_without_a_request(self):
+        for address in (
+            "http://vauchi.app/build-info.json",
+            "https://example.org/build-info.json",
+            "https://vauchi.app.example.org/build-info.json",
+            "https://user@vauchi.app:8443/build-info.json",
+            "file:///etc/passwd",
+            "http://169.254.169.254/latest/meta-data/",
+            "",
+        ):
+            with self.subTest(address=address):
+                self.assertEqual(classifier.deployed_sha(address), "")
+        self.assertEqual(self.requested, [])
+
+
 if __name__ == "__main__":
     unittest.main()
