@@ -135,6 +135,8 @@ class TheBuildInfoAddress(unittest.TestCase):
             "http://vauchi.app/build-info.json",
             "https://example.org/build-info.json",
             "https://vauchi.app.example.org/build-info.json",
+            "https://vauchi.app/any-other-page.json",
+            "https://vauchi.app/build-info.json?next=https://example.org/",
             "https://user@vauchi.app:8443/build-info.json",
             "file:///etc/passwd",
             "http://169.254.169.254/latest/meta-data/",
