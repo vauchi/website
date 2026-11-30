@@ -300,7 +300,7 @@ remove earlier exports or backups.
 | Repository | Description |
 |------------|-------------|
 | [vauchi/core](https://gitlab.com/vauchi/core) | Core Rust library |
-| [vauchi/android](https://gitlab.com/vauchi/android) | Android app |
+| [vauchi/android-app](https://gitlab.com/vauchi/android-app) | Android app |
 | [vauchi/ios](https://gitlab.com/vauchi/ios) | iOS app |
 | [vauchi/docs](https://gitlab.com/vauchi/docs) | Documentation |
 | [vauchi/assets](https://gitlab.com/vauchi/assets) | Brand assets, logos |
