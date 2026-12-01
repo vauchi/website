@@ -10,4 +10,4 @@ Encryption: openpgp4fpr:4347b1c657a397e5206e4709a84e1aabd7830274
 Expires: 2027-02-01T00:00:00.000Z
 Preferred-Languages: en, de, fr, it
 Canonical: https://vauchi.app/.well-known/security.txt
-Policy: https://gitlab.com/vauchi/vauchi/-/blob/main/SECURITY.md
+Policy: https://vauchi.app/spec/disclosure.html

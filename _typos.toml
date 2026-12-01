@@ -21,6 +21,9 @@ check-file = false
 extend-ignore-re = [
   "(?i)\\b(bc|tb|sp|tsp)1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{6,}\\b",
   "\\b[48][1-9A-HJ-NP-Za-km-z]{94}\\b",
+  # RFC 9116's key fingerprint URI scheme in security.txt; "fpr" is the
+  # scheme's own spelling.
+  "\\bopenpgp4fpr:[0-9a-fA-F]{40}\\b",
 ]
 
 [default.extend-words]
