@@ -6,7 +6,7 @@
     "role": "owner",
     "name": "Mattia Egloff",
     "email": "hello@vauchi.app",
-    "description": "Creator and maintainer of Vauchi — privacy-focused updatable contact cards via in-person QR exchange. E2E encrypted using Signal protocol primitives (X3DH + Double Ratchet), decentralized, no accounts required. Built in Rust with iOS (SwiftUI), Android (Kotlin/Compose), macOS, Windows, Linux (GTK/Qt), CLI, and TUI clients.",
+    "description": "Creator and maintainer of Vauchi — privacy-focused updatable contact cards via in-person QR exchange. E2E encrypted with an X25519 key agreement and a Double Ratchet, decentralized, no accounts required. Built in Rust with iOS (SwiftUI), Android (Kotlin/Compose), macOS, Windows, Linux (GTK/Qt), CLI, and TUI clients.",
     "webpageUrl": {
       "url": "https://vauchi.app",
       "wellKnown": "https://vauchi.app/.well-known/funding-manifest-urls"
@@ -16,7 +16,7 @@
     {
       "guid": "vauchi",
       "name": "Vauchi",
-      "description": "Privacy-focused updatable contact cards. Exchange contact information in person via QR code, with end-to-end encryption. When you update your phone number or email, everyone who has your card sees the change — without any central server having access to your data. Uses Signal protocol cryptography (X3DH + Double Ratchet) with an oblivious privacy-preserving relay. Self-hostable; no accounts, no phone number, no social graph.",
+      "description": "Privacy-focused updatable contact cards. Exchange contact information in person via QR code, with end-to-end encryption. When you update your phone number or email, everyone who has your card sees the change — without any central server having access to your data. Uses an X25519 key agreement and a Double Ratchet with an oblivious privacy-preserving relay. Self-hostable; no accounts, no phone number, no social graph.",
       "webpageUrl": {
         "url": "https://vauchi.app",
         "wellKnown": "https://vauchi.app/.well-known/funding-manifest-urls"
@@ -96,7 +96,7 @@
         "guid": "security-audit",
         "status": "active",
         "name": "Independent security audit",
-        "description": "External audit of Vauchi's cryptographic core (X3DH + Double Ratchet implementation in Rust) by a recognized firm. Scoped to protocol implementation and key management; results published in full.",
+        "description": "External audit of Vauchi's cryptographic core (X25519 key agreement and Double Ratchet implementation in Rust) by a recognized firm. Scoped to protocol implementation and key management; results published in full.",
         "amount": 35000,
         "currency": "CHF",
         "frequency": "one-time",
