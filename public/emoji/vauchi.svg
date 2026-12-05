@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="118 122 260 260">
+  <defs>
+    <linearGradient id="cardGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#89b4fa"/>
+      <stop offset="100%" style="stop-color:#74c7ec"/>
+    </linearGradient>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#94e2d5"/>
+      <stop offset="100%" style="stop-color:#74c7ec"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back card -->
+  <rect x="136" y="158" width="204" height="144" rx="16" ry="16"
+        fill="#1e1e2e" stroke="#89b4fa" stroke-width="7"
+        transform="rotate(-8 240 230)"/>
+
+  <!-- Front card -->
+  <rect x="156" y="176" width="208" height="148" rx="16" ry="16"
+        fill="url(#cardGradient)" stroke="#1e1e2e" stroke-width="5"
+        transform="rotate(4 260 250)"/>
+
+  <!-- Card content: a person and two lines, bold enough for 20 px -->
+  <g transform="rotate(4 260 250)" fill="#1e1e2e" opacity="0.55">
+    <circle cx="204" cy="222" r="15"/>
+    <path d="M180,266 a24,20 0 0 1 48,0 z"/>
+    <rect x="244" y="212" width="96" height="13" rx="6.5"/>
+    <rect x="244" y="240" width="64" height="13" rx="6.5"/>
+  </g>
+
+  <!-- Shield with check -->
+  <g transform="translate(318, 292) scale(1.5)">
+    <path d="M0,-45 L35,-30 L35,15 C35,35 0,55 0,55 C0,55 -35,35 -35,15 L-35,-30 Z"
+          fill="url(#shieldGradient)" stroke="#1e1e2e" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-14,5 L-4,16 L16,-9"
+          fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
