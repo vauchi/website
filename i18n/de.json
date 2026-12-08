@@ -393,5 +393,7 @@
   "linkspage.cryptpad.about": "Quelloffene Büro-Werkzeuge wie Dokumente, Tabellen und Umfragen, die mehrere Menschen gemeinsam bearbeiten. Alles ist Ende-zu-Ende verschlüsselt, der Server kann es also nicht lesen. Entwickelt wird es vom französischen Unternehmen XWiki.",
   "linkspage.cryptpad.fit": "Wie Vauchi transportiert es, was du schreibst, über einen Server, der es nicht lesen kann.",
   "linkspage.jitsi.about": "Quelloffene Videoanrufe, die im Browser laufen. Eingeladene brauchen nur einen Link. Alle können einen eigenen Server betreiben; beim öffentlichen meet.jit.si meldet sich an, wer ein Treffen startet.",
-  "linkspage.jitsi.fit": "Ein Anruf braucht nur einen Link, keine gemeinsame Plattform. Vauchi hält die Angaben aktuell, an die du diesen Link schickst."
+  "linkspage.jitsi.fit": "Ein Anruf braucht nur einen Link, keine gemeinsame Plattform. Vauchi hält die Angaben aktuell, an die du diesen Link schickst.",
+  "linkspage.readerfunded.about": "Eine unabhängige Suchmaschine, die nur Websites aufnimmt, die direkt von ihren Leserinnen und Lesern finanziert werden – geprüft über öffentliche Unterstützungsseiten. Es gibt keine Werbung, kein Tracking, keine Konten und keine KI-Zusammenfassungen.",
+  "linkspage.readerfunded.fit": "Wie Vauchi lehnt sie werbefinanziertes Tracking und Konten ab. Sie hilft dir, unabhängige Texte im offenen Web zu finden; Vauchi behält den Überblick über die Menschen, die du kennst."
 }

@@ -44,6 +44,7 @@ const entries = {
   nextgraph: "https://nextgraph.org/",
   mastodon: "https://joinmastodon.org/",
   indieweb: "https://indieweb.org/",
+  readerfunded: "https://readerfunded.com/",
   typeups: "https://www.typeups.com/",
 };
 

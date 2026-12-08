@@ -93,6 +93,7 @@ LINK_CATEGORIES = [
         ("nextgraph", "NextGraph", "https://nextgraph.org/"),
         ("mastodon", "Mastodon", "https://joinmastodon.org/"),
         ("indieweb", "IndieWeb", "https://indieweb.org/"),
+        ("readerfunded", "ReaderFunded", "https://readerfunded.com/"),
     ]),
     ("funding", [
         ("nlnet", "NLnet Foundation", "https://nlnet.nl/"),

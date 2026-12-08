@@ -393,5 +393,7 @@
   "linkspage.cryptpad.about": "Strumenti da ufficio open source, come documenti, fogli di calcolo e sondaggi, che più persone modificano insieme. Tutto è cifrato end-to-end, quindi il server non può leggerlo. Lo sviluppa l’azienda francese XWiki.",
   "linkspage.cryptpad.fit": "Come Vauchi, porta ciò che scrivi attraverso un server che non può leggerlo.",
   "linkspage.jitsi.about": "Videochiamate open source che funzionano nel browser. Agli invitati basta un link. Chiunque può gestire un proprio server; sul servizio pubblico meet.jit.si, chi avvia la riunione accede con un account.",
-  "linkspage.jitsi.fit": "Una chiamata ha bisogno solo di un link, non di una piattaforma comune. Vauchi tiene aggiornati i recapiti a cui mandi quel link."
+  "linkspage.jitsi.fit": "Una chiamata ha bisogno solo di un link, non di una piattaforma comune. Vauchi tiene aggiornati i recapiti a cui mandi quel link.",
+  "linkspage.readerfunded.about": "Un motore di ricerca indipendente che indicizza solo siti sostenuti direttamente dai propri lettori, verificati tramite pagine pubbliche di finanziamento. Niente pubblicità, niente tracciamento, niente account utente e niente riassunti con IA.",
+  "linkspage.readerfunded.fit": "Come Vauchi, rifiuta il tracciamento finanziato dalla pubblicità e gli account. Ti aiuta a trovare testi indipendenti sul web aperto; Vauchi tiene aggiornati i recapiti delle persone che conosci."
 }
