@@ -105,7 +105,11 @@ phone next checks in.
 The relay cannot read your details: they are end-to-end encrypted, which
 here means only you and the contact you swapped with hold the keys, not
 the relay, not us. Updates are addressed by codes that change daily, so
-the relay is never handed a lasting list of who knows whom.
+the relay is never handed a lasting list of who knows whom. A few control
+requests — specifically erasing your data when you delete your identity —
+still reference an identity hash, as our
+[known issues](https://vauchi.app/docs/users/known-issues.html#identity-addressed-requests)
+note.
 
 It does see that something arrived, roughly when, and roughly how big it
 was. That is metadata, information about an update rather than its

@@ -8,9 +8,12 @@ date = 2026-07-10
 slug = "eu-interoperability-contact-layer"
 +++
 
-> **Correction, 11 November 2026.** The relay keeps no list of who knows
-> whom: it routes by anonymous, daily-changing tokens. It still sees that
-> a token received something, and when.
+> **Correction, 11 November 2026 (updated 27 December 2026).** The relay
+> keeps no list of who knows whom: updates route by anonymous,
+> daily-changing tokens. It still sees that a token received something
+> and when, deletion requests still name an identity hash, and today
+> Vauchi runs both OHTTP relay hops until an independent operator takes
+> one.
 
 You don't stay on a social network because its feed is good. You stay
 because the people are there — and leaving means losing them. In
