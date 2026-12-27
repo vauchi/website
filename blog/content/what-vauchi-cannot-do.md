@@ -129,11 +129,11 @@ though we recognise that is a real answer for very few people.
 
 When a friend changes their number, you will not see it the same second.
 
-Part of the wait is on purpose. The first relay holds each request for
-a random stretch of up to fifteen minutes before passing it on. That
-makes the timing of your phone checking in harder to match with what it
-asked for. That blurring is one of the protections described above, it makes
-matching harder but does not prevent it, and it costs you minutes.
+Part of the wait is on purpose. For delayed requests, the first relay
+holds each request for a random stretch of up to fifteen minutes before
+passing it on. Immediate requests are not delayed that way. That
+blurring is one of the protections described above, it makes matching
+harder but does not prevent it, and it costs you minutes.
 
 Most of the rest is your phone. To save battery, iPhones and Android
 phones decide when an app may run in the background, and a phone left

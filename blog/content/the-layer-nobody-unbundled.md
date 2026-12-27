@@ -7,6 +7,11 @@ date = 2026-08-21
 slug = "the-layer-nobody-unbundled"
 +++
 
+> **Correction, 27 December 2026.** This post says "We delay each update
+> by a random moment." Random forwarding delay applies to delayed
+> requests through the OHTTP relay; immediate requests are not jittered
+> (the unused relay-side jitter module is not called).
+
 There is a
 [long-running argument](https://www.aei.org/technology-and-innovation/decentralization-portability-reimagining-social-media-platforms/)
 about how to take social media apart.
