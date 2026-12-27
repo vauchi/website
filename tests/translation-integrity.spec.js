@@ -68,6 +68,15 @@ for (const { lang, path } of ALL_LOCALES) {
       expect(scenes).toBe(10);
     });
 
+    test("outro pills render localized copy and never unbuilt Physical Recovery", async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const pillsText = await page.locator(".v-pills").textContent();
+      expect(pillsText).not.toContain("Physical Recovery");
+      expect(pillsText.trim().length).toBeGreaterThan(20);
+    });
+
     test("CTA button exists with non-empty text", async ({ page }) => {
       await page.goto(path);
       const cta = page.locator("#hero-play");
