@@ -95,9 +95,17 @@ def _safe_redirect_url(raw):
     if not raw:
         return REDIRECT_BASE
     parsed = urlparse(raw)
-    if parsed.netloc and parsed.netloc != urlparse(REDIRECT_BASE).netloc:
+    base_parsed = urlparse(REDIRECT_BASE)
+    if parsed.netloc and parsed.netloc != base_parsed.netloc:
         return REDIRECT_BASE
-    return urljoin(REDIRECT_BASE, parsed.path or "/")
+    path = parsed.path or "/"
+    if path.startswith("//") or "\\" in path:
+        return REDIRECT_BASE
+    resolved = urljoin(REDIRECT_BASE, path)
+    resolved_parsed = urlparse(resolved)
+    if resolved_parsed.scheme != base_parsed.scheme or resolved_parsed.netloc != base_parsed.netloc:
+        return REDIRECT_BASE
+    return resolved
 
 
 def _waitlist_redirect(redirect_url, status):

@@ -84,7 +84,15 @@ class RedirectSafety(unittest.TestCase):
         self.assertEqual(resolved, "https://vauchi.app/thanks")
 
     def test_a_scheme_relative_authority_cannot_escape(self):
-        self.assertEqual(api._safe_redirect_url("//evil.invalid"), REDIRECT_BASE)
+        for candidate in (
+            "//evil.invalid",
+            "https://vauchi.app//evil.invalid",
+            "https://vauchi.app///evil.invalid",
+            "/\\evil.invalid",
+            "https://vauchi.app/\\evil.invalid",
+        ):
+            with self.subTest(url=candidate):
+                self.assertEqual(api._safe_redirect_url(candidate), REDIRECT_BASE)
 
     def test_a_non_http_scheme_on_no_host_still_resolves_under_the_base(self):
         resolved = api._safe_redirect_url("javascript:alert(1)")

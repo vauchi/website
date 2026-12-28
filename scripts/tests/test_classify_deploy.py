@@ -68,6 +68,33 @@ class ClassifyDeployTests(unittest.TestCase):
         head = self.repo.commit({"blog/static/images/a.webp": "img"}, "image")
         self.assertEqual(self.classify(head), "blog-content")
 
+    def test_active_assets_under_blog_images_keep_the_manual_step(self):
+        for unsafe in (
+            "blog/static/images/icon.svg",
+            "blog/static/images/evil.js",
+            "blog/static/images/page.html",
+            "blog/content/_index.md",
+        ):
+            with self.subTest(path=unsafe):
+                repo_dir = Path(self.tmp.name) / unsafe.replace("/", "_")
+                repo_dir.mkdir(parents=True, exist_ok=True)
+                repo = Repo(repo_dir)
+                deployed = repo.git("rev-parse", "HEAD")
+                head = repo.commit({unsafe: "payload"}, "unsafe")
+                self.assertEqual(classifier.classify(repo.root, deployed, head), "")
+
+    def test_a_symlink_under_blog_images_keeps_the_manual_step(self):
+        link = self.repo.root / "blog/static/images/link.png"
+        link.parent.mkdir(parents=True, exist_ok=True)
+        link.symlink_to("../../../index.html")
+        self.repo.git("add", "blog/static/images/link.png")
+        self.repo.git("commit", "-q", "-m", "symlink")
+        head = self.repo.git("rev-parse", "HEAD")
+        self.assertEqual(self.classify(head), "")
+
+    def test_a_non_sha_head_keeps_the_manual_step(self):
+        self.assertEqual(self.classify("--stat"), "")
+
     def test_several_post_commits_since_the_deploy_still_count(self):
         self.repo.commit({"blog/content/one.md": "1"}, "one")
         head = self.repo.commit({"blog/content/two.md": "2"}, "two")

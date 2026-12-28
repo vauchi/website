@@ -22,28 +22,53 @@ from pathlib import Path
 
 PRODUCTION_BUILD_INFO = "https://vauchi.app/build-info.json"
 AUTO_DEPLOY_PATHS = (
-    re.compile(r"^blog/content/"),
-    re.compile(r"^blog/static/images/"),
+    re.compile(r"^blog/content/[a-z0-9][a-z0-9-]*\.md$"),
+    re.compile(r"^blog/static/images/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|avif)$"),
 )
 BLOG_CONTENT = "blog-content"
 SHA = re.compile(r"^[0-9a-f]{40}$")
+MAX_BUILD_INFO_BYTES = 65536
 
 
 def changed_paths(repo: Path, base: str, head: str):
-    """Paths changed between two commits, or None when git cannot say."""
+    """Paths changed between two commits, or None when git cannot say or a
+    symlink/submodule is introduced."""
+    ancestor = subprocess.run(
+        ["git", "-C", str(repo), "merge-base", "--is-ancestor", base, head],
+        capture_output=True,
+    )
+    if ancestor.returncode != 0:
+        return None
     result = subprocess.run(
-        ["git", "-C", str(repo), "diff", "--name-only", f"{base}..{head}"],
+        ["git", "-C", str(repo), "diff", "--raw", "--no-renames", "-z", f"{base}..{head}", "--"],
         capture_output=True,
         text=True,
     )
     if result.returncode != 0:
         return None
-    return [line for line in result.stdout.splitlines() if line]
+    parts = result.stdout.split("\0")
+    if parts and parts[-1] == "":
+        parts.pop()
+    if len(parts) % 2 != 0:
+        return None
+    paths = []
+    for i in range(0, len(parts), 2):
+        meta, path = parts[i], parts[i + 1]
+        fields = meta.lstrip(":").split()
+        if len(fields) < 5:
+            return None
+        new_mode = fields[1]
+        if new_mode in ("120000", "160000"):
+            return None
+        if ".." in Path(path).parts:
+            return None
+        paths.append(path)
+    return paths
 
 
 def classify(repo: Path, deployed: str, head: str) -> str:
     """`blog-content` when every change since `deployed` is blog content."""
-    if not SHA.match(deployed or "") or deployed == head:
+    if not SHA.match(deployed or "") or not SHA.match(head or "") or deployed == head:
         return ""
     paths = changed_paths(repo, deployed, head)
     if not paths:
@@ -65,7 +90,10 @@ def deployed_sha(build_info_url: str) -> str:
         return ""
     try:
         with urllib.request.urlopen(PRODUCTION_BUILD_INFO, timeout=10) as response:
-            return str(json.load(response).get("sha", ""))
+            raw = response.read(MAX_BUILD_INFO_BYTES + 1)
+            if len(raw) > MAX_BUILD_INFO_BYTES:
+                return ""
+            return str(json.loads(raw).get("sha", ""))
     except (OSError, ValueError, AttributeError):
         return ""
 
