@@ -267,11 +267,10 @@ build:content:
 # Sign content manifest with Ed25519 (main only)
 sign:content:
   stage: build
-  # vci07-ok: #807 S1 environment declaration before release-tier runner rollout
   environment:
     name: content-signing
     action: prepare
-  tags: [docker]
+  tags: [release-linux]
   image: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
   needs: ["build:content"]
   before_script:
